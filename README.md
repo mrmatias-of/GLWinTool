@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  Versao atual: <code>0.5.22</code>
+  Versao atual: <code>0.5.23</code>
 </p>
 
 <p align="center">
@@ -128,6 +128,31 @@ Os backups sao gravados em `backups/` dentro da copia local em execucao.
 ## Uso responsável
 
 O GL WinTool executa rotinas administrativas capazes de alterar configurações do Windows. Para ambientes profissionais, recomenda-se validar perfis e ajustes em laboratório antes da distribuição em larga escala.
+
+## Desenvolvimento
+
+O `WinTool.ps1` distribuído é um arquivo único **gerado** a partir dos módulos em `src/`. Não edite o `WinTool.ps1` diretamente.
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/WinTool/00-Header.ps1` … `15-Main.ps1` | Módulos PowerShell, concatenados em ordem numérica |
+| `src/ui/MainWindow.xaml` | Layout WPF da janela principal (incluído via `#include`) |
+| `src/native-single/GLWinToolNative.cs` | Aplicativo nativo C# (o `GL-WinTool.exe` oficial) |
+| `config/*.json` | Catálogos de apps, ajustes, AppX e presets |
+| `tests/` | Testes Pester (nenhum teste altera o Windows) |
+
+Fluxo de trabalho:
+
+```powershell
+# 1. Edite os arquivos em src\ e gere o WinTool.ps1
+powershell -ExecutionPolicy Bypass -File .\Build-WinToolScript.ps1
+
+# 2. Rode os testes (requer Pester 5.5+)
+Install-Module Pester -MinimumVersion 5.5 -Scope CurrentUser -Force -SkipPublisherCheck
+powershell -ExecutionPolicy Bypass -File .\Invoke-Tests.ps1 -Build
+```
+
+Para lançar uma versão, veja [docs/RELEASE.md](docs/RELEASE.md).
 
 
 

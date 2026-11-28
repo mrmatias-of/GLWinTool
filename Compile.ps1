@@ -10,7 +10,10 @@ $outputDir = Split-Path -Parent $outputFullPath
 
 New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
 
-$script = Get-Content -LiteralPath (Join-Path $projectRoot "WinTool.ps1") -Raw
+# Garante que o WinTool.ps1 reflete os modulos em src\WinTool antes de empacotar.
+& (Join-Path $projectRoot "Build-WinToolScript.ps1")
+
+$script =Get-Content -LiteralPath (Join-Path $projectRoot "WinTool.ps1") -Raw
 
 $header = @"
 # GL WinTool compiled script

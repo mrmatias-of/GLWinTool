@@ -17,7 +17,7 @@ function Get-AssistenteRoot {
 }
 
 $script:Root = Get-AssistenteRoot
-$script:BundledVersion = "0.5.22"
+$script:BundledVersion = "0.5.23"
 $script:UpdateManifestUrl = "https://raw.githubusercontent.com/mrmatias-of/GLWinTool/main/update.json"
 $script:DefaultPackageUrl = "https://github.com/mrmatias-of/GLWinTool/releases/latest/download/GL-WinTool.zip"
 $script:FallbackPackageUrl = "https://github.com/mrmatias-of/GLWinTool/archive/refs/heads/main.zip"
@@ -360,6 +360,20 @@ function New-SafeRestorePoint {
     }
 }
 
+function ConvertTo-ProcessArgument {
+    # Escapa um argumento segundo as regras do CommandLineToArgvW/MSVCRT:
+    # barras invertidas so precisam ser dobradas quando antecedem aspas
+    # (inclusive a aspa de fechamento adicionada aqui).
+    param([AllowEmptyString()][string]$Argument)
+
+    if ($Argument -eq "") { return '""' }
+    if ($Argument -notmatch '[\s"]') { return $Argument }
+
+    $escaped = $Argument -replace '(\\*)"', '$1$1\"'
+    $escaped = $escaped -replace '(\\+)$', '$1$1'
+    return '"' + $escaped + '"'
+}
+
 function Invoke-LoggedProcess {
     param(
         [Parameter(Mandatory=$true)][string]$FilePath,
@@ -371,11 +385,7 @@ function Invoke-LoggedProcess {
     $psi.FileName = $FilePath
     $escapedArguments = foreach ($argument in $Arguments) {
         if ($null -eq $argument) { continue }
-        if ($argument -match '[\s"]') {
-            '"' + ($argument -replace '"', '\"') + '"'
-        } else {
-            $argument
-        }
+        ConvertTo-ProcessArgument -Argument $argument
     }
     $psi.Arguments = $escapedArguments -join " "
     $psi.RedirectStandardOutput = $true

@@ -75,10 +75,10 @@ Este documento organiza a evolucao do GL WinTool em frentes praticas de produto,
 
 ## 8. Arquitetura
 
-- Separar `WinTool.ps1` em modulos.
-- Mover XAML para arquivo dedicado.
-- Criar testes Pester.
-- Criar pipeline de release.
+- Separar `WinTool.ps1` em modulos. Status: implementado em `src\WinTool`, com `Build-WinToolScript.ps1` gerando o arquivo unico distribuido.
+- Mover XAML para arquivo dedicado. Status: implementado em `src\ui\MainWindow.xaml`.
+- Criar testes Pester. Status: implementado em `tests\` (90 testes, `Invoke-Tests.ps1`).
+- Criar pipeline de release. Status: iniciado com `Set-Version.ps1` e checagem de versao nos testes.
 - Versionar releases estaveis.
 - Assinar scripts em etapa futura.
 

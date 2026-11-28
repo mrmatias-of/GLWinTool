@@ -1,9 +1,9 @@
 {
-  "version": "0.5.22",
+  "version": "0.5.23",
   "channel": "stable",
   "releaseUrl": "https://github.com/mrmatias-of/GLWinTool/releases",
   "zipUrl": "https://github.com/mrmatias-of/GLWinTool/releases/latest/download/GL-WinTool-Native.zip",
   "legacyZipUrl": "https://github.com/mrmatias-of/GLWinTool/releases/latest/download/GL-WinTool-Native.zip",
   "exeUrl": "https://github.com/mrmatias-of/GLWinTool/releases/latest/download/GL-WinTool.exe",
-  "notes": "Configuracoes do aplicativo nativo agora ficam acessiveis diretamente, sem senha ou bloqueio administrativo interno."
+  "notes": "Codigo do script reorganizado em modulos, testes automatizados Pester e correcao no escape de argumentos com caminhos que terminam em barra."
 }
